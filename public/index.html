@@ -14,6 +14,10 @@
   </header>
   <main>
     <section class="intro"><div><p class="eyebrow">从产出到判断</p><h1>每个结果，都有据可查。</h1><p class="lede">组织 AI 任务，核验实际结果，以统一口径完成对比评审。</p></div><div id="provider-status" class="provider" role="status">正在读取服务配置…</div></section>
+    <details class="connection-guide"><summary>接入 DeepSeek API</summary><p>在本机项目的 <code>.env</code> 设置以下配置，然后重启服务。密钥只由服务端读取，页面不收集或显示密钥。</p><pre>AI_PROVIDER=deepseek
+DEEPSEEK_API_KEY=填写你的密钥
+DEEPSEEK_MODEL=deepseek-flash
+DEEPSEEK_THINKING=disabled</pre><p>可选模型：<code>deepseek-flash</code>、<code>deepseek-v4-pro</code>。<a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">前往 DeepSeek 官方平台创建密钥</a>。配置完整只表示可以发起请求，实际认证和结果以任务返回为准。</p></details>
     <nav class="tabs" aria-label="工作区"><button class="tab active" data-tab="tasks" aria-current="page">任务工作区 <span id="task-count">0</span></button><button class="tab" data-tab="reviews">对比评审 <span id="review-count">0</span></button></nav>
     <section id="tasks-view" class="workspace">
       <aside class="composer"><h2>新建任务</h2><p class="muted">生成新结果，或导入已有真实产出。</p>

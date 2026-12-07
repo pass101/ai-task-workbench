@@ -38,7 +38,7 @@ export async function createServer({ dataDir = join(ROOT,'.data'), config = prov
         const [name,type] = assets.get(path); const content = await readFile(join(ROOT,'public',name));
         res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(content);return;
       }
-      if (path === '/api/config' && req.method === 'GET') return json(res,200,{ configured:config.configured, provider:config.kind || 'manual', model:config.configured ? config.model : null, mode:config.configured ? 'ai' : 'manual', limits:{ prompt:8000,result:50000,queue:30 }, localOnly:true });
+      if (path === '/api/config' && req.method === 'GET') return json(res,200,{ configured:config.configured, provider:config.kind || 'manual', model:config.configured ? config.model : null, configurationIssue:config.configurationIssue || null, thinking:config.kind === 'deepseek' ? config.thinking : null, mode:config.configured ? 'ai' : 'manual', limits:{ prompt:8000,result:50000,queue:30 }, localOnly:true });
       if (path === '/api/tasks' && req.method === 'GET') return json(res,200,{tasks:app.listTasks()});
       if (path === '/api/tasks' && req.method === 'POST') return json(res,201,{task:await app.create(await body(req))});
       let match = path.match(/^\/api\/tasks\/([a-f0-9-]+)(?:\/(cancel|result))?$/);

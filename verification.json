@@ -168,5 +168,30 @@
     "manual_import_pair_save_export": true,
     "real_codex_ui_result": "VERDICT_BROWSER_OK",
     "observed_layout_width": 705
+  },
+  "deepseek_update": {
+    "date": "2026-12-07",
+    "baseline_tests": 19,
+    "modified_tests": 39,
+    "failures": 0,
+    "skipped": 0,
+    "check": "PASS JavaScript syntax",
+    "exit": 0,
+    "real_deepseek_call": false,
+    "upstream_test": "Explicit localhost HTTP fixtures only",
+    "official_docs_checked": [
+      "https://api-docs.deepseek.com/zh-cn/",
+      "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "https://api-docs.deepseek.com/quick_start/error_codes/"
+    ],
+    "browser": {
+      "checked": true,
+      "provider": "deepseek",
+      "key_configured": false,
+      "missing_key_hint_visible": true,
+      "generation_disabled": true,
+      "guide_expansion_checked": true,
+      "layout_checked_width": 705
+    }
   }
 }

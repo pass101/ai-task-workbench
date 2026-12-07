@@ -5,7 +5,7 @@
   │ 同源 JSON HTTP / 下载
 本机 Node.js HTTP Server（127.0.0.1）
   ├─ 输入、来源与状态校验
-  ├─ 单工作者任务队列 ── OpenAI-compatible 文本接口 / 显式 Codex CLI 文本调用
+  ├─ 单工作者任务队列 ── DeepSeek / OpenAI-compatible 文本接口 / 显式 Codex CLI 文本调用
   ├─ GSB 评审、结果快照、Markdown/JSON 导出
   └─ 串行原子写入 .data/workbench.json
 ```
@@ -39,3 +39,7 @@ AI：`queued → running → completed / failed / cancelled`；排队中的任�
 没有严格随机盲评、分布式队列、多人权限、富文本执行沙箱、模型自动裁判或云端数据库。自动测试中的模型适配器、本机 HTTP fixture 与子进程 fixture 仅用于确定性验证；Codex 最小真实调用另行记录，不与 fixture 结果混淆。
 
 Codex 模式通过固定可执行文件和参数数组调用，`shell:false`；用户输入只进入 stdin。临时空目录和 `read-only` 约束与最终文本读取分离，禁用 shell/unified_exec/incremental_tools，不自动执行生成代码。取消和超时先终止并等待子进程退出，再清理已验证的本次临时目录，避免 Windows 下工作目录被占用导致清理覆盖原始错误。
+
+## DeepSeek 适配
+
+`AI_PROVIDER=deepseek` 固定使用官方 HTTPS 端点与独立密钥。`/api/config` 仅返回服务名、模型、思考开关及无敏感值的配置提示。专用错误码区分认证、余额、限速和服务繁忙；不回显上游原始响应。最终答案只取 `message.content`，截断与空答案标记失败。详见 [接入说明](deepseek.md)。

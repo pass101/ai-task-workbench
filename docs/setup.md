@@ -4,15 +4,16 @@
 
 安装 Node.js 22.12+。项目零第三方依赖，可直接执行 `npm start`，或 `node --env-file-if-exists=.env server.mjs`。默认访问 `http://127.0.0.1:4328`，端口占用时在 `.env` 修改 `PORT`，然后重启。
 
-## 两种使用模式
+## 使用模式
 
 | 模式 | 前提 | 行为 |
 | --- | --- | --- |
 | 手动导入 | 无模型配置要求 | 由用户粘贴真实结果，明确记录来源；支持完整 GSB 评审和导出 |
+| DeepSeek 生成 | `AI_PROVIDER=deepseek`，填写 `DEEPSEEK_API_KEY` | 默认官方端点与 `deepseek-flash`，使用现有队列与评审流程；[详细说明](deepseek.md) |
 | API 生成 | `AI_PROVIDER=openai`，填写 `AI_BASE_URL`、`AI_MODEL`、`AI_API_KEY` | 服务端请求标准 Chat Completions 文本接口，单工作者排队执行 |
 | Codex 生成 | `AI_PROVIDER=codex`，本机先安装并登录 Codex CLI | 固定参数、只读模式、stdin 文本输入，返回最终文本；支持本机取消和超时 |
 
-默认 `AI_PROVIDER=manual`。切换 provider 后重启服务。Codex 模式下 `CODEX_BIN` 为空表示 PATH 查找；填写时只写可执行文件路径。`AI_MODEL` 可留空使用 CLI 默认模型。启动时仅通过 `codex login status` 的退出状态确认本机登录就绪，不读取或上传凭据文件。
+默认 `AI_PROVIDER=manual`。DeepSeek 模式使用独立的 `DEEPSEEK_*` 字段，不继承其他服务的密钥或端点。切换 provider 后重启服务。Codex 模式下 `CODEX_BIN` 为空表示 PATH 查找；填写时只写可执行文件路径。`AI_MODEL` 可留空使用 CLI 默认模型。启动时仅通过 `codex login status` 的退出状态确认本机登录就绪，不读取或上传凭据文件。
 
 `AI_BASE_URL` 使用包含 `/v1` 等版本路径的接口前缀，不要再附 `/chat/completions`。默认只接受 HTTPS；本机兼容服务可用 `http://127.0.0.1:端口/v1` 或 localhost。URL 中不允许嵌入用户名和密码。
 

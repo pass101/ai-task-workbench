@@ -67,7 +67,15 @@ $('#review-form').addEventListener('submit',async event=>{
   catch(error){toast(error.message,true);}finally{button.disabled=false;}
 });
 async function init(){
-  try{state.config=await api('/api/config');const box=$('#provider-status');box.classList.toggle('ready',state.config.configured);box.innerHTML=state.config.configured?`<strong>${state.config.provider==='codex'?'Codex CLI 已登录':'模型服务已配置'}</strong><span>${escape(state.config.model)} · 调用结果以实际返回为准</span>`:state.config.provider==='codex'?'<strong>Codex CLI 尚未就绪</strong><span>请检查安装路径并在终端完成 codex login。仍可手动导入真实结果做评审。</span>':'<strong>模型服务尚未配置</strong><span>现在可以导入真实结果做评审。配置 .env 并重启后即可创建 AI 任务。</span>';$('#ai-option').disabled=!state.config.configured;setMode();await refresh();}
+  try{
+    state.config=await api('/api/config');
+    const box=$('#provider-status'),deepseek=state.config.provider==='deepseek';
+    box.classList.toggle('ready',state.config.configured);
+    const title=state.config.configured?(deepseek?'DeepSeek API 已配置':state.config.provider==='codex'?'Codex CLI 已登录':'模型服务已配置'):(deepseek?'DeepSeek API 尚未就绪':state.config.provider==='codex'?'Codex CLI 尚未就绪':'模型服务尚未配置');
+    const detail=state.config.configured?`${state.config.model}${deepseek?(state.config.thinking==='enabled'?' · 思考模式':' · 非思考模式'):''} · 调用结果以实际返回为准`:state.config.configurationIssue || (state.config.provider==='codex'?'请检查安装路径并在终端完成 codex login。仍可手动导入真实结果做评审。':'现在可以导入真实结果做评审。配置 .env 并重启后即可创建 AI 任务。');
+    box.innerHTML=`<strong>${escape(title)}</strong><span>${escape(detail)}</span>`;
+    $('#ai-option').disabled=!state.config.configured;setMode();await refresh();
+  }
   catch(error){$('#provider-status').textContent='本地服务连接失败，请检查终端。';$('#create-button').disabled=true;toast(error.message,true);}
 }
 init();setInterval(()=>{if(!document.hidden)refresh(true);},2500);
