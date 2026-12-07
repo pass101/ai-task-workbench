@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-07",
+  "provider": "codex",
+  "loginReady": true,
+  "actualExternalCall": true,
+  "passed": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "date": "2026-12-07",
+      "provider": "codex",
+      "loginReady": true,
+      "actualExternalCall": false,
+      "errorCode": "CODEX_TIMEOUT",
+      "message": "Codex 请求超时，请缩小任务或稍后重试。",
+      "timeoutMs": 90000,
+      "network": "No proxy environment variables supplied"
+    },
+    {
+      "attempt": 2,
+      "date": "2026-12-07",
+      "provider": "codex",
+      "timeoutMs": 90000,
+      "network": "HTTP proxy supplied only to test child process environment; no system/global configuration changed",
+      "loginReady": true,
+      "actualExternalCall": true,
+      "result": "WORKBENCH_CODEX_OK",
+      "passed": true
+    }
+  ],
+  "scope": "One minimal read-only text call; not a complete complex-task or UI validation."
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-07",
+  "browser": "ChatGPT in-app browser",
+  "manual_fixture_workflow": {
+    "imported": 2,
+    "paired": true,
+    "review_saved": true,
+    "markdown_export_verified": true,
+    "fixture_not_model_output": true
+  },
+  "real_codex_workflow": {
+    "submitted_in_ui": true,
+    "status": "completed",
+    "exact_result": "VERDICT_BROWSER_OK"
+  },
+  "visual_review": {
+    "default_viewport_width": 705,
+    "checked": [
+      "task workspace",
+      "GSB form",
+      "saved review",
+      "result dialog"
+    ],
+    "no_observed_overlap": true
+  },
+  "private_runtime_data_published": false
+}

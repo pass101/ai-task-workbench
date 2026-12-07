@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-07",
+  "node": "v24.22.3",
+  "newProject": true,
+  "dependencies": 0,
+  "checks": [
+    {
+      "command": "node --test",
+      "exitCode": 0,
+      "stdout": "✔ Codex login status uses subprocess exit code without reading credentials (95.8804ms)\n✔ Codex provider fixes read-only flags and sends user prompt via stdin (106.812ms)\n✔ Codex nonzero exit returns bounded error without raw stderr (92.1625ms)\n✔ Codex cancellation terminates child process (91.6751ms)\n✔ Codex timeout terminates child process (86.6708ms)\n✔ manual result persists without fabricated AI source (16.8464ms)\n✔ missing provider rejects AI generation and leaves no task (7.5638ms)\n✔ input trim, type and length limits (7.9072ms)\n✔ single-worker FIFO queue with deterministic test provider (54.2415ms)\n✔ queued cancellation skips provider (32.402ms)\n✔ late result after cancellation never overwrites cancelled state (32.7297ms)\n✔ provider failures recorded without leaking exception secrets (15.7724ms)\n✔ restart marks interrupted work failed, preserves completed imports (8.4663ms)\n✔ malformed storage is not silently replaced (7.0278ms)\n✔ GSB requires distinct completed same-prompt results and specific reasons (10.445ms)\n✔ review snapshots remain after source record change (9.1685ms)\n✔ provider config requires model and key; blocks malformed and credential URLs (0.4184ms)\n✔ OpenAI-compatible transport tested only against local fixture HTTP server (32.7622ms)\n✔ HTTP API, origin protection, downloads and exports (35.5835ms)\nℹ tests 19\nℹ suites 0\nℹ pass 19\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 583.6946\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts-check.mjs",
+      "exitCode": 0,
+      "stdout": "PASS JavaScript syntax\n",
+      "stderr": ""
+    }
+  ],
+  "fileCount": 20,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 310,
+      "sha256": "9f8a707c09c9a1370bb899d71c74c3822fafc1b416bbdc5865c79b434dc2cfab"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 73,
+      "sha256": "95ca35b5111b7a68c4b0112dc27e6812664fc05c28bdfd0417dc168b9eb05d17"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 2886,
+      "sha256": "27ec777814fd1659d645a848c0691991ca5e326ae3137f73ad32b6d589c9884c"
+    },
+    {
+      "path": "docs/codex-live-check.json",
+      "bytes": 929,
+      "sha256": "1afc74365d5049446702bc60b877dafd6b9c0068738db8b2a75df486b5a09a27"
+    },
+    {
+      "path": "docs/screenshots.md",
+      "bytes": 514,
+      "sha256": "cb61418811ab561d3d4500255c955b0be56215257a9b6701527225b6b49cdcd6"
+    },
+    {
+      "path": "docs/setup.md",
+      "bytes": 3598,
+      "sha256": "a2a23038e33ab325b322d5e961829c37dc3806d758ef31342c956ccfc87cca21"
+    },
+    {
+      "path": "docs/testing.md",
+      "bytes": 4245,
+      "sha256": "c894bd93d8e87d6227ef5a96718e1ad6c111f9e0118f4e4292d2a8a947d43401"
+    },
+    {
+      "path": "fixtures/codex-stub.mjs",
+      "bytes": 600,
+      "sha256": "495cac27139749d5e2f10c3496166bbf6f1422db58d65802c64d5eb18309f83a"
+    },
+    {
+      "path": "lib/codex.mjs",
+      "bytes": 4092,
+      "sha256": "020a78de49377dc0cef50a35b58118d339b55d4dcbf99cc3d28571c508b7de70"
+    },
+    {
+      "path": "lib/core.mjs",
+      "bytes": 9715,
+      "sha256": "e8f0a8badc8ffb9d588adf99124f9c8a93a87b44be3772f3793fd340f210b3f4"
+    },
+    {
+      "path": "package.json",
+      "bytes": 348,
+      "sha256": "7198b52ea22a86b82e67fcd75fab82beab58ed5bbf21e1a5e9f2d0d1794b857f"
+    },
+    {
+      "path": "public/app.js",
+      "bytes": 9500,
+      "sha256": "b79391ec54af72c55adf854cbe69e68754454ddf55af38b7e9008940a737bbc9"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 217,
+      "sha256": "d2631bcb30e6bd1cdfdd9461c5b23b9efaef8ec19e8e1eda77305af006c7d8a3"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 8358,
+      "sha256": "5c743247320a70384db65642c63d38157da010f02da91ddd90d23522839e647c"
+    },
+    {
+      "path": "public/style.css",
+      "bytes": 8626,
+      "sha256": "5faeddefd0b5bdae589e8550c215d4311e961eec7c18758f3c70399d72fee40b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9001,
+      "sha256": "6ab4cd193daf5d4821af721edc7ef28b803d024d797a130ea0f68febe04fa589"
+    },
+    {
+      "path": "scripts-check.mjs",
+      "bytes": 495,
+      "sha256": "e1edb018c88469be6a8460a40a853fed698215f77c3d12059a67af9384cce8ef"
+    },
+    {
+      "path": "server.mjs",
+      "bytes": 6469,
+      "sha256": "7c5df2a22bb76fc8d2bb805ac577b87f4d5f17c28bbd38c08a680a5f6114befe"
+    },
+    {
+      "path": "test/codex.test.mjs",
+      "bytes": 2409,
+      "sha256": "d5f8c3f6b21aea5e7bdc410cf12d239eca494e95ec20f9e3e7c8ea645a34e6fa"
+    },
+    {
+      "path": "test/workbench.test.mjs",
+      "bytes": 9890,
+      "sha256": "2b97b3f63ebe3dd35df88a2a80e0d454d62ea50d84a4e34f97911c1feed0be53"
+    }
+  ],
+  "sensitiveScan": {
+    "scope": "Publishable source files; .data/.git/.env excluded. Signature scan is not a complete secret audit.",
+    "detections": []
+  },
+  "codexLive": {
+    "date": "2026-12-07",
+    "provider": "codex",
+    "loginReady": true,
+    "actualExternalCall": true,
+    "passed": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "date": "2026-12-07",
+        "provider": "codex",
+        "loginReady": true,
+        "actualExternalCall": false,
+        "errorCode": "CODEX_TIMEOUT",
+        "message": "Codex 请求超时，请缩小任务或稍后重试。",
+        "timeoutMs": 90000,
+        "network": "No proxy environment variables supplied"
+      },
+      {
+        "attempt": 2,
+        "date": "2026-12-07",
+        "provider": "codex",
+        "timeoutMs": 90000,
+        "network": "HTTP proxy supplied only to test child process environment; no system/global configuration changed",
+        "loginReady": true,
+        "actualExternalCall": true,
+        "result": "WORKBENCH_CODEX_OK",
+        "passed": true
+      }
+    ],
+    "scope": "One minimal read-only text call; not a complete complex-task or UI validation."
+  },
+  "limits": [
+    "No external API account has been configured or tested.",
+    "Browser visual/interaction QA and screenshots are handled separately by the coordinating agent.",
+    "Single-user loopback service; no public production deployment.",
+    "One minimal Codex call succeeded with a proxy supplied only to test child environment; initial no-proxy timeout history retained. This does not establish success for complex tasks or all upstream models."
+  ],
+  "recheckDate": "2026-12-07",
+  "browser_qa": {
+    "record": "docs/browser-qa.json",
+    "manual_import_pair_save_export": true,
+    "real_codex_ui_result": "VERDICT_BROWSER_OK",
+    "observed_layout_width": 705
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="本地 AI 任务队列与 GSB 对比评审工作台。真实调用、可追溯结果与有依据的判断。">
+  <title>Verdict — AI 任务与评审工作台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Verdict 首页"><span class="brand-mark">V</span><span>VERDICT<small>AI 任务与评审工作台</small></span></a>
+    <span class="local-tag">本地运行 · 数据保存在本机</span>
+  </header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">从产出到判断</p><h1>每个结果，都有据可查。</h1><p class="lede">组织 AI 任务，核验实际结果，以统一口径完成对比评审。</p></div><div id="provider-status" class="provider" role="status">正在读取服务配置…</div></section>
+    <nav class="tabs" aria-label="工作区"><button class="tab active" data-tab="tasks" aria-current="page">任务工作区 <span id="task-count">0</span></button><button class="tab" data-tab="reviews">对比评审 <span id="review-count">0</span></button></nav>
+    <section id="tasks-view" class="workspace">
+      <aside class="composer"><h2>新建任务</h2><p class="muted">生成新结果，或导入已有真实产出。</p>
+        <form id="task-form">
+          <label for="creation-mode">结果来源</label><select id="creation-mode" name="mode"><option value="manual">手动导入结果</option><option id="ai-option" value="ai">调用模型生成</option></select>
+          <label for="task-title">任务标题</label><input id="task-title" name="title" maxlength="80" required placeholder="例如：校园资讯页的异常状态检查">
+          <label for="task-prompt">原始任务要求 <span>两份对比结果需保持相同</span></label><textarea id="task-prompt" name="prompt" rows="5" maxlength="8000" required placeholder="记录需求、运行环境和验收条件…"></textarea>
+          <div id="import-field"><label for="task-result">实际结果</label><textarea id="task-result" name="result" rows="6" maxlength="50000" placeholder="粘贴真实生成结果或待评审内容，不会执行其中的代码。" required></textarea></div>
+          <p id="generation-hint" class="field-note" hidden>单任务执行、按提交顺序排队；取消将终止本机请求，不代表撤销上游已产生的计费。</p>
+          <button class="primary full" type="submit" id="create-button">导入结果</button>
+          <p class="field-note">不上传附件，不自动执行生成代码。模型密钥仅由本地服务读取。</p>
+        </form>
+      </aside>
+      <div class="task-area"><div class="section-top"><div><h2>任务记录</h2><p class="muted">状态、结果与错误集中保留，刷新页面不会丢失。</p></div><button id="refresh" class="quiet">刷新</button></div>
+        <div class="filters"><label for="status-filter" class="sr-only">筛选任务状态</label><select id="status-filter"><option value="all">全部状态</option><option value="completed">已完成</option><option value="queued">排队中</option><option value="running">运行中</option><option value="failed">失败</option><option value="cancelled">已取消</option></select><span id="queue-note" class="muted"></span></div>
+        <div id="task-list" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="reviews-view" hidden>
+      <div class="review-intro"><div><h2>GSB 对比评审</h2><p>统一比较方向：<strong>A 相对 B</strong>。G：A 更好；S：相当；B：B 更好。</p><p class="muted">先独立核验产出，再写依据。这里展示文本快照，不执行生成代码；视觉判断请结合真实页面、截图或运行结果。</p></div></div>
+      <div class="pair-select"><div><label for="task-a">结果 A</label><select id="task-a"><option value="">选择一份已完成结果</option></select></div><div><label for="task-b">结果 B</label><select id="task-b"><option value="">选择另一份已完成结果</option></select></div><button id="load-pair" class="primary">载入对比</button></div>
+      <div id="pair-note" class="pair-note" role="status">先准备两份任务要求相同的真实结果。</div>
+      <div id="compare-area" hidden><div class="prompt-block"><h3>共同任务要求</h3><p id="shared-prompt"></p></div><div class="compare-grid"><section><h3>结果 A</h3><pre id="result-a"></pre></section><section><h3>结果 B</h3><pre id="result-b"></pre></section></div>
+        <form id="review-form" class="review-form"><h3>记录判断依据</h3><div class="review-title"><label for="review-title">评审标题</label><input id="review-title" name="title" maxlength="100" required placeholder="例如：同一任务的功能与界面质量对比"></div>
+          <div class="rubric"><div><h4>功能维度</h4><p>可运行性、任务完成度、交互状态、边界与异常。</p></div><div><label for="functional-verdict">A 相对 B</label><select id="functional-verdict" name="functionalVerdict" required><option value="">请选择</option><option value="G">G — A 更好</option><option value="S">S — 相当</option><option value="B">B — B 更好</option></select></div><div><label for="functional-reason">可核查依据（至少 10 字）</label><textarea id="functional-reason" name="functionalReason" minlength="10" maxlength="3000" rows="3" required placeholder="具体到页面、操作步骤、预期与实际结果…"></textarea></div></div>
+          <div class="rubric"><div><h4>视觉维度</h4><p>布局、层级、对齐、色彩、可读性与一致性。</p></div><div><label for="visual-verdict">A 相对 B</label><select id="visual-verdict" name="visualVerdict" required><option value="">请选择</option><option value="G">G — A 更好</option><option value="S">S — 相当</option><option value="B">B — B 更好</option></select></div><div><label for="visual-reason">可核查依据（至少 10 字）</label><textarea id="visual-reason" name="visualReason" minlength="10" maxlength="3000" rows="3" required placeholder="说明哪个元素、什么差异、如何影响使用；未验证的部分请明确记录…"></textarea></div></div>
+          <div class="rubric"><div><h4>综合结论</h4><p>说明取舍，不按篇幅长短或元素数量判断。</p></div><div><label for="overall-verdict">A 相对 B</label><select id="overall-verdict" name="overallVerdict" required><option value="">请选择</option><option value="G">G — A 更好</option><option value="S">S — 相当</option><option value="B">B — B 更好</option></select></div><div><label for="overall-reason">综合依据（至少 10 字）</label><textarea id="overall-reason" name="overallReason" minlength="10" maxlength="3000" rows="3" required placeholder="结合功能与视觉证据解释最终结论…"></textarea></div></div>
+          <button class="primary" id="save-review" type="submit">保存评审记录</button><span class="field-note">保存时保留两份结果快照，便于追溯。</span>
+        </form>
+      </div>
+      <section class="review-history"><div class="section-top"><h2>已保存的评审</h2><p class="muted">导出为 Markdown 或 JSON，保留结论和完整依据。</p></div><div id="review-list"></div></section>
+    </section>
+    <footer><span>VERDICT / 本地 AI 实践项目</span><span>功能与视觉分开判断，结论与证据一起保存。</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="task-dialog"><div class="dialog-head"><h2 id="detail-title">任务详情</h2><button id="close-dialog" class="quiet" aria-label="关闭详情">关闭</button></div><p id="detail-meta" class="muted"></p><h3>原始要求</h3><pre id="detail-prompt"></pre><h3 id="detail-result-heading">结果</h3><pre id="detail-result"></pre><div class="dialog-actions"><button id="reuse-prompt" class="quiet">复用任务要求</button><a id="detail-download" class="button primary" download>下载结果</a></div></dialog>
+</body>
+</html>
