@@ -66,4 +66,10 @@ Codex 这 5 项自动测试用真正启动的 Node.js fixture 子进程模拟 CL
 
 新增覆盖官方请求字段与固定端点、独立密钥及默认模型、思考开关和输出预算、401/402/429 等错误、错误内容脱敏、空/截断/异常输出、取消/超时、配置接口不暴露密钥、完整 HTTP 队列/下载/持久化和缺少密钥时的阻止行为。全部新增上游均为本机 HTTP fixture，不是真实 DeepSeek 调用。
 
-本轮未收到真实 DeepSeek API key，真实认证、额度与上游生成待用户在本机配置后验证。既有真实 Codex 调用记录不能代替 DeepSeek 验证。
+最初接入实现阶段未提供真实 DeepSeek API key，当时只完成契约测试。随后另行执行下面的真实调用核验，既有 Codex 记录不作为 DeepSeek 证据。
+
+## DeepSeek 真实调用核验
+
+使用一次性测试进程内存中的用户测试密钥，先核对官方模型列表（HTTP 200），再通过现有工作台 HTTP API 创建任务（HTTP 201）。模型 `deepseek-flash` 返回精确文本 `DEEPSEEK_WORKBENCH_OK`，任务状态为 completed，下载 HTTP 200 且内容一致；重新加载测试存储后任务与结果仍保留。
+
+配置接口和测试存储中均未发现密钥；个人 `.env` 与原运行数据哈希未变化。只执行一次最小文本生成，不外推为复杂任务、其他模型、性能或长期稳定性验证。结构化证据见 [deepseek-live-check.json](deepseek-live-check.json)。

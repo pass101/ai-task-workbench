@@ -177,7 +177,7 @@
     "skipped": 0,
     "check": "PASS JavaScript syntax",
     "exit": 0,
-    "real_deepseek_call": false,
+    "real_deepseek_call": true,
     "upstream_test": "Explicit localhost HTTP fixtures only",
     "official_docs_checked": [
       "https://api-docs.deepseek.com/zh-cn/",
@@ -192,6 +192,7 @@
       "generation_disabled": true,
       "guide_expansion_checked": true,
       "layout_checked_width": 705
-    }
+    },
+    "live_verification_record": "docs/deepseek-live-check.json"
   }
 }

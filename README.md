@@ -4,7 +4,7 @@
 
 面向两类工作：组织可追溯的 AI 生成任务；把同一任务的两份结果按功能、视觉和综合维度进行 GSB 对比评审。
 
-> 项目状态：本地应用已实现，自动测试和 HTTP 验证通过；已完成一次最小真实 Codex 文本调用（首轮超时及网络复测历史均保留）。默认手动模式；真实生成可显式选择 DeepSeek API、OpenAI-compatible API 或已登录的本机 Codex CLI。未配置时明确显示状态，不会创建虚假的模型完成记录。当前公开版本没有已上线的公网服务，也没有预置虚构作品或演示数据。
+> 项目状态：本地应用已实现，自动测试和 HTTP 验证通过；已完成最小真实 Codex 与 DeepSeek 文本调用；各自的验证范围和历史均有独立记录。默认手动模式；真实生成可显式选择 DeepSeek API、OpenAI-compatible API 或已登录的本机 Codex CLI。未配置时明确显示状态，不会创建虚假的模型完成记录。当前公开版本没有已上线的公网服务，也没有预置虚构作品或演示数据。
 
 ## 核心功能
 
@@ -61,7 +61,7 @@ npm start
 
 新增独立的 DeepSeek 配置档：设置 `AI_PROVIDER=deepseek`、填写本机 `DEEPSEEK_API_KEY` 后重启。默认模型为 `deepseek-flash`，支持切换模型、思考模式和输出预算；密钥不进入浏览器、任务记录或 Git 仓库。具体步骤、官方资料与错误处理见 [DeepSeek 接入说明](docs/deepseek.md)。
 
-当前回归共 **39 项测试通过**（包含子用例），新增 DeepSeek 请求契约、配置隔离、错误映射、取消/超时及完整 HTTP 链路测试。DeepSeek 上游使用明确标注的本机 fixture 验证；本轮未配置真实 DeepSeek 密钥，因此不声称真实账户调用成功。既有真实 Codex 核验记录保持独立。
+当前回归共 **39 项测试通过**（包含子用例），新增 DeepSeek 请求契约、配置隔离、错误映射、取消/超时及完整 HTTP 链路测试。自动回归的 DeepSeek 上游使用明确标注的本机 fixture；随后使用仅存于测试进程的密钥完成真实 DeepSeek HTTP 任务链路，最终返回 `DEEPSEEK_WORKBENCH_OK`。见 [真实调用核验](docs/deepseek-live-check.json)。既有真实 Codex 核验记录保持独立。
 
 ### 其他模式
 

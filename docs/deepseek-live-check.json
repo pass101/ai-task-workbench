@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-07T13:45:28.650Z",
+  "scope": "One minimal real DeepSeek text task through the existing workbench HTTP API",
+  "realProvider": "DeepSeek",
+  "passed": true,
+  "checks": {
+    "publicConfigHasNoKey": true,
+    "resultDownloadMatches": true,
+    "exactMarker": true,
+    "persistedStateHasNoKey": true,
+    "completedTaskSurvivesReload": true,
+    "originalLocalFilesUnchanged": true
+  },
+  "modelsHttpStatus": 200,
+  "model": "deepseek-flash",
+  "taskCreationHttpStatus": 201,
+  "taskStatus": "completed",
+  "downloadHttpStatus": 200,
+  "actualResult": "DEEPSEEK_WORKBENCH_OK",
+  "durationMs": 1260,
+  "credentialSaved": false,
+  "scopeLimit": "One minimal text task; not a load test, benchmark, or proof of all models."
+}

@@ -56,3 +56,7 @@ AI_TIMEOUT_MS=120000
 - [首次调用 API](https://api-docs.deepseek.com/zh-cn/)
 - [Chat Completions 请求与响应](https://api-docs.deepseek.com/api/create-chat-completion/)
 - [错误码](https://api-docs.deepseek.com/quick_start/error_codes/)
+
+## 本次真实调用记录
+
+已使用测试进程内存中的密钥执行一次真实工作台任务：模型 `deepseek-flash`，状态 `completed`，最终文本 `DEEPSEEK_WORKBENCH_OK`，下载与重新加载检查通过。密钥未保存，个人默认配置未切换。本次结果只证明该短文本链路，详见 [脱敏核验记录](deepseek-live-check.json)。
